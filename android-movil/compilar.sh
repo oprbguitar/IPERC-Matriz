@@ -7,7 +7,7 @@ T="$ANDROID_HOME/build-tools/36.0.0"; J="$ANDROID_HOME/platforms/android-36/andr
 export PATH="$JAVA_HOME/bin:$PATH"
 rm -rf build && mkdir -p build/clases build/dex
 "$T/aapt2" compile --dir res -o build/res.zip
-"$T/aapt2" link -o build/base.apk -I "$J" --manifest AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 36 --version-code 1 --version-name 1.0 build/res.zip
+"$T/aapt2" link -o build/base.apk -I "$J" --manifest AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 36 --version-code 2 --version-name 1.1 build/res.zip
 javac -encoding UTF-8 --release 17 -classpath "$J" -d build/clases java/solutions/andesnova/sstmovil/MainActivity.java
 java -cp "$T/lib/d8.jar" com.android.tools.r8.D8 --release --min-api 26 --lib "$J" --output build/dex $(find build/clases -name '*.class')
 (cd build/dex && jar uf ../base.apk classes.dex)

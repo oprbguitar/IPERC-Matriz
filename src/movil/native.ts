@@ -1,11 +1,11 @@
 import { toDataUrl } from './image'
 
 /** Puente opcional que agrega la app Android: el WebView no sabe compartir ni descargar por sí solo. */
-interface Bridge { share: (text: string) => void; save: (base64: string, name: string, mime: string) => void }
-const bridge = () => (window as unknown as { SSTAndroid?: Bridge }).SSTAndroid
+interface Bridge { share: (text: string) => void; save: (base64: string, name: string, mime: string) => void; connect?: (url: string) => void }
+export const appBridge = () => (window as unknown as { SSTAndroid?: Bridge }).SSTAndroid
 
 export async function share(title: string, text: string, photos: Blob[]): Promise<string> {
-  const native = bridge()
+  const native = appBridge()
   if (native) { native.share(text); return '' }
   const files = photos.map((blob, index) => new File([blob], `foto-${index + 1}.jpg`, { type: 'image/jpeg' }))
   if (navigator.share) {
@@ -21,7 +21,7 @@ export async function share(title: string, text: string, photos: Blob[]): Promis
 }
 
 export async function download(blob: Blob, name: string) {
-  const native = bridge()
+  const native = appBridge()
   if (native) {
     const url = await toDataUrl(blob)
     native.save(url.slice(url.indexOf(',') + 1), name, blob.type || 'application/octet-stream')

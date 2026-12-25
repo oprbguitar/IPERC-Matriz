@@ -91,7 +91,22 @@ public class MainActivity extends Activity {
         catch (ActivityNotFoundException error) { pendingFile = null; callback.onReceiveValue(null); return true; }
       }
     });
-    if (state == null || web.restoreState(state) == null) web.loadUrl(START);
+    if (state == null || web.restoreState(state) == null) web.loadUrl(START + returned(getIntent()));
+  }
+
+  /** Boleto que devuelve el navegador tras el permiso de Drive. Solo sirve junto con el verificador que guarda la página. */
+  private static String returned(Intent intent) {
+    Uri uri = intent == null ? null : intent.getData();
+    if (uri == null || !"sstmovil".equals(uri.getScheme()) || !"drive".equals(uri.getHost())) return "";
+    String ticket = uri.getLastPathSegment();
+    return ticket != null && ticket.matches("[\\w-]{5,60}") ? "#/drive/" + ticket : "";
+  }
+
+  @Override protected void onNewIntent(Intent intent) {
+    super.onNewIntent(intent);
+    String route = returned(intent);
+    // Cambia solo la ruta: no recarga la página.
+    if (!route.isEmpty()) web.evaluateJavascript("location.hash='" + route + "'", null);
   }
 
   private void grant(PermissionRequest request) {
@@ -123,6 +138,11 @@ public class MainActivity extends Activity {
   @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
 
   private class Bridge {
+    /** Google no muestra su pantalla de permiso dentro de un WebView: se abre en el navegador. */
+    @JavascriptInterface public void connect(String url) {
+      Uri uri = Uri.parse(url);
+      if (own(uri) && "/api/drive/start".equals(uri.getPath())) runOnUiThread(() -> open(uri));
+    }
     @JavascriptInterface public void share(String text) {
       runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Compartir")));
     }

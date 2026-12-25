@@ -4,6 +4,7 @@ import { evaluate, KINDS, normsFor, STATUSES, toText, type Incident, type Risk, 
 import { share } from './native'
 import { NormList } from './NormList'
 import { PhotoView } from './PhotoView'
+import { SuggestedFormats } from './TemplatesView'
 
 interface Props {
   incident: Incident
@@ -15,9 +16,10 @@ interface Props {
   onDelete: () => Promise<void>
   onSend: (onStep: (text: string) => void) => Promise<void>
   onSettings: () => void
+  onTemplate: (id: string) => void
 }
 
-export function Detail({ incident, risks, connected, onBack, onEdit, onChange, onDelete, onSend, onSettings }: Props) {
+export function Detail({ incident, risks, connected, onBack, onEdit, onChange, onDelete, onSend, onSettings, onTemplate }: Props) {
   const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState('')
   const result = evaluate(incident.score)
@@ -67,6 +69,8 @@ export function Detail({ incident, risks, connected, onBack, onEdit, onChange, o
           </ul>
           <h2>Normas que podrían aplicar</h2>
           <NormList norms={normsFor(incident, risks)} />
+          <h2>Formatos que le conviene llenar</h2>
+          <SuggestedFormats incident={incident} risks={risks} onOpen={onTemplate} />
           <button type="button" className="b danger" onClick={() => { if (window.confirm('¿Eliminar esta incidencia y sus fotos del teléfono? No se puede deshacer. Lo enviado a Drive se conserva.')) void onDelete() }}><Trash2 aria-hidden="true" />Eliminar del teléfono</button>
         </div>
       </div>

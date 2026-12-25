@@ -22,13 +22,14 @@ export const listIncidents = async () => (await run<Incident[]>('readonly', (sto
 export const saveIncident = (incident: Incident) => run('readwrite', (store) => store.put(incident))
 export const deleteIncident = (id: string) => run('readwrite', (store) => store.delete(id))
 
-export interface Settings { reporter: string; driveUrl: string; driveKey: string }
+export interface Settings { reporter: string; driveUrl: string; driveKey: string; googleToken: string }
+const EMPTY: Settings = { reporter: '', driveUrl: '', driveKey: '', googleToken: '' }
 const KEY = 'sst-movil:ajustes'
 export function readSettings(): Settings {
   try {
-    return { reporter: '', driveUrl: '', driveKey: '', ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) }
+    return { ...EMPTY, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) }
   } catch {
-    return { reporter: '', driveUrl: '', driveKey: '' }
+    return EMPTY
   }
 }
 export const writeSettings = (settings: Settings) => localStorage.setItem(KEY, JSON.stringify(settings))
