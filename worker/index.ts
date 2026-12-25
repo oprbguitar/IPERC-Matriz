@@ -35,6 +35,7 @@ import { handleAi, handlePremiumAi } from './ai'
 import { collectAlerts, listAlerts, publicNovelties } from './alerts'
 import { pingIndexNow, seoResponse, withSecurityHeaders } from './seo'
 import { handleCatalog } from './catalogApi'
+import { handleDrive } from './driveOAuth'
 import { hashPassword, randomToken, sha256, verifyPassword } from './crypto'
 import { PREMIUM_GUIDES } from './premiumGuides'
 
@@ -43,6 +44,8 @@ interface Env {
   ASSETS: Fetcher
   AI?: Ai
   AI_KEY_SECRET?: string
+  GOOGLE_CLIENT_ID?: string
+  GOOGLE_CLIENT_SECRET?: string
 }
 
 interface UserRow extends AccountRow {
@@ -106,6 +109,7 @@ async function route(request: Request, env: Env, url: URL): Promise<Response> {
 
   if (pathname === '/api/health') return json({ ok: true, service: 'observatorio-sst', time: new Date().toISOString() })
 
+  if (pathname.startsWith('/api/drive/')) return handleDrive(request, env, url)
   if (pathname === '/api/stats' && method === 'GET') return getStats(env)
   if (pathname === '/api/novedades' && method === 'GET') return publicNovelties(env)
   if (pathname.startsWith('/api/downloads/') && method === 'POST') {

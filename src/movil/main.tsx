@@ -9,6 +9,7 @@ async function prepareOffline() {
   const base = import.meta.env.BASE_URL
   await navigator.serviceWorker.register(`${base}movil-sw.js`, { scope: `${base}movil` })
   await navigator.serviceWorker.ready
+  await Promise.allSettled([import('xlsx-js-style')]) // Para crear plantillas y Excel sin señal.
   const cache = await caches.open('sst-movil-v1') // Mismo nombre que en movil-sw.js.
   const loaded = performance.getEntriesByType('resource').map((entry) => new URL(entry.name)).filter((url) => url.origin === location.origin && /\/(assets|brand)\//.test(url.pathname)).map((url) => url.pathname)
   await Promise.allSettled([location.pathname, '/api/v1/riesgos', '/api/v1/normas', '/api/novedades', ...new Set(loaded)].map((path) => cache.add(path)))

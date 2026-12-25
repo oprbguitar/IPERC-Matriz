@@ -91,12 +91,12 @@ async function cryptoKey(env: AiEnv): Promise<CryptoKey> {
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes))
 const unb64 = (text: string) => Uint8Array.from(atob(text), (char) => char.charCodeAt(0))
 
-async function encrypt(env: AiEnv, plain: string): Promise<string> {
+export async function encrypt(env: AiEnv, plain: string): Promise<string> {
   const iv = crypto.getRandomValues(new Uint8Array(12))
   const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await cryptoKey(env), new TextEncoder().encode(plain)))
   return `${b64(iv)}.${b64(data)}`
 }
-async function decrypt(env: AiEnv, stored: string): Promise<string> {
+export async function decrypt(env: AiEnv, stored: string): Promise<string> {
   const [iv, data] = stored.split('.')
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, await cryptoKey(env), unb64(data))
   return new TextDecoder().decode(plain)

@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Camera as CameraIcon, CloudUpload, FileSpreadsheet, Search } from 'lucide-react'
 import { evaluate, REPORT_COLUMNS, STATUSES, toRow, type Incident, type Risk, type Status } from './model'
-import { listDrive, statusFromLabel } from './drive'
-import { saveIncident, type Settings } from './store'
+import { isConnected } from './drive'
+import type { Settings } from './store'
 import { download } from './native'
 import { PhotoView } from './PhotoView'
 
@@ -13,16 +13,16 @@ interface Props {
   onOpen: (id: string) => void
   onNew: () => void
   onSettings: () => void
-  onSend: (incident: Incident, onStep: (text: string) => void) => Promise<void>
-  onReload: () => Promise<void>
+  onSync: () => Promise<number>
+  /** Avance del envío en curso, sea automático o pedido. */
+  busy: string
 }
 
-export function Home({ items, risks, settings, onOpen, onNew, onSettings, onSend, onReload }: Props) {
+export function Home({ items, risks, settings, onOpen, onNew, onSettings, onSync, busy }: Props) {
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<Status | ''>('')
-  const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState('')
-  const connected = Boolean(settings.driveUrl && settings.driveKey)
+  const connected = isConnected(settings)
   const pending = items.filter((item) => item.sync === 'pendiente')
   const shown = useMemo(() => {
     const text = query.toLowerCase()
@@ -33,20 +33,10 @@ export function Home({ items, risks, settings, onOpen, onNew, onSettings, onSend
     if (!connected) return onSettings()
     setNotice('')
     try {
-      // La hoja manda sobre el estado: si alguien lo cambió allí, el teléfono lo recibe.
-      setBusy('Leyendo la hoja…')
-      const remote = new Map((await listDrive(settings)).items.map((item) => [item.id, statusFromLabel(item.status)]))
-      for (const item of items) {
-        const next = remote.get(item.id)
-        if (item.sync === 'enviada' && next && next !== item.status) await saveIncident({ ...item, status: next })
-      }
-      for (const [index, item] of pending.entries()) await onSend(item, (step) => setBusy(`${index + 1} de ${pending.length} · ${step}`))
-      setNotice(pending.length ? `${pending.length} incidencia(s) guardadas en Drive.` : 'Todo está al día.')
+      const sent = await onSync()
+      setNotice(sent ? `${sent} incidencia(s) guardadas en Drive.` : 'Todo está al día.')
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'No se pudo sincronizar.')
-    } finally {
-      setBusy('')
-      await onReload()
     }
   }
   async function excel() {
@@ -71,7 +61,7 @@ export function Home({ items, risks, settings, onOpen, onNew, onSettings, onSend
             ))}
           </div>
           <div className="row">
-            <button type="button" className="b ghost" disabled={Boolean(busy)} onClick={() => void sync()}><CloudUpload aria-hidden="true" />{busy || (pending.length ? `Enviar ${pending.length} a Drive` : 'Sincronizar')}</button>
+            <button type="button" className="b ghost" disabled={Boolean(busy)} onClick={() => void sync()}><CloudUpload aria-hidden="true" />{busy || (!connected ? 'Conectar Drive' : pending.length ? `Enviar ${pending.length} a Drive` : 'Sincronizar')}</button>
             <button type="button" className="b ghost" onClick={() => void excel().catch(() => setNotice('No se pudo crear el Excel. La primera vez necesita conexión.'))}><FileSpreadsheet aria-hidden="true" />Excel</button>
           </div>
           {notice && <p className="note" role="status">{notice}</p>}
