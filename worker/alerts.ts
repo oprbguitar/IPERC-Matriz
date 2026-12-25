@@ -142,14 +142,28 @@ export async function collectAlerts(env: AlertsEnv): Promise<Array<{ source: str
   return report
 }
 
-/** Titulares oficiales recientes para la cinta pública: solo título, fecha y enlace a la fuente. */
+/** La cinta pública es de SST: normas de alcance general, no expedientes ambientales ni trámites internos. */
+const ON_TOPIC = /seguridad y salud en el trabajo|salud ocupacional|seguridad ocupacional|riesgos? laborales?|accidentes? de trabajo|inspecci[oó]n del trabajo|ley n[.°º ]*29783/i
+const CASE_FILE = /^\W*(art[ií]culo 1[.°º\s-]*)?(admitir|aceptar|declarar|desaprobar|autorizar la transferencia)|reconocimiento de deuda|desistimiento|recurso de (reconsideraci|apelaci)|selecci[oó]n no competitiv/i
+
+export function publicHeadline(title: string, summary: string): string | null {
+  if (!ON_TOPIC.test(`${title} ${summary}`) || CASE_FILE.test(summary)) return null
+  // gob.pe titula las normas solo con su código: el sumario dice de qué tratan.
+  return /\s/.test(title.trim()) || !summary ? title : `${title}: ${summary}`
+}
+
+/** Titulares oficiales recientes para la cinta pública: título, fecha y enlace a la fuente. */
 export async function publicNovelties(env: AlertsEnv): Promise<Response> {
   await ensureAlertsSchema(env)
   const rows = await env.DB.prepare(
-    `SELECT url, title, published FROM norm_alerts
-     WHERE scope = 'peru' AND source LIKE '%normas' AND score >= 3 AND published >= ? ORDER BY published DESC LIMIT 5`,
-  ).bind(new Date(Date.now() - 45 * 86_400_000).toISOString()).all()
-  return new Response(JSON.stringify({ novedades: rows.results }), {
+    `SELECT url, title, summary, published FROM norm_alerts
+     WHERE scope = 'peru' AND source LIKE '%normas' AND score >= 3 AND published >= ? ORDER BY published DESC LIMIT 80`,
+  ).bind(new Date(Date.now() - 45 * 86_400_000).toISOString()).all<{ url: string; title: string; summary: string | null; published: string }>()
+  const novedades = rows.results.flatMap(({ url, title, summary, published }) => {
+    const headline = publicHeadline(title, summary ?? '')
+    return headline ? [{ url, title: headline.slice(0, 220), published }] : []
+  }).slice(0, 5)
+  return new Response(JSON.stringify({ novedades }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=1800' },
   })
 }

@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## 2026-12-25 · SST Móvil
+
+- Aplicación instalable en `/movil` para celular y tableta: foto, peligros, evaluación P × S, medidas, normas aplicables y enlaces oficiales. Guarda en el equipo y funciona sin señal después de la primera visita.
+- Envío opcional a una hoja de Google Drive propia, con fotos, mediante Apps Script. El Observatorio no recibe esas incidencias.
+- Detección de peligros por foto con la IA premium existente; sin ella, sugerencias a partir de la descripción.
+- `GET /api/v1/riesgos`: biblioteca de riesgos con controles y normas.
+- Contenedor Android sin dependencias en `android-movil/`.
+- La cinta superior solo muestra normas de seguridad y salud en el trabajo, con su sumario; antes incluía expedientes ambientales y trámites internos.
+
 ## 2026-12-25 · Ambientes 3D, reglamento en trámite y matriz IPERC
 
 - Simulador en 3D modelado en Blender: oficina, almacén logístico, planta metalmecánica y planta de confecciones (26 peligros). Cada control aplicado cambia la escena y el riesgo.

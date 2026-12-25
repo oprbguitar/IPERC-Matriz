@@ -355,6 +355,7 @@ function App() {
             </p>
             <p>Normativa, herramientas y plantillas de seguridad, salud ocupacional y ambiente para organizaciones peruanas.</p>
             <span className="footer-badge">Marco base: Ley N.° 29783</span>
+            <p><a href={assetUrl('movil')}>Abrir SST Móvil en el celular</a></p>
           </div>
           {spacesFor(Boolean(user)).slice(0, 3).map((space) => (
             <nav key={space.id} className="footer-col" aria-label={space.label}>

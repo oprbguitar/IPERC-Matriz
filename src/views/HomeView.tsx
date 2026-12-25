@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, BarChart3, BookOpen, Boxes, ChevronRight, Crown, Download, FileSpreadsheet, FileText, FileType2, GraduationCap, History, Library, Microscope, Route, Scale, ShieldCheck, Tags, TriangleAlert, Workflow } from 'lucide-react'
+import { ArrowRight, BadgeCheck, BarChart3, BookOpen, Boxes, ChevronRight, Crown, Download, FileSpreadsheet, FileText, FileType2, GraduationCap, History, Library, Microscope, Route, Scale, ShieldCheck, Smartphone, Tags, TriangleAlert, Workflow } from 'lucide-react'
 import { HomeStage } from '../components/HomeStage'
 import { LegalReference } from '../components/LegalReference'
 import { GUIDES } from '../data/guides'
@@ -106,6 +106,10 @@ export function HomeView({ onNavigate, onOpenRouteCard, onOpenNorm, onOpenGuide 
             <b>{label}</b>
           </button>
         ))}
+        <a className="home-quick-btn tone-blue" href={assetUrl('movil')} title="Registre incidencias con la cámara del celular">
+          <span aria-hidden="true"><Smartphone size={21} /></span>
+          <b>SST Móvil</b>
+        </a>
       </nav>
 
       <div className="hv-panels">
