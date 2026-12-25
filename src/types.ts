@@ -104,7 +104,7 @@ export type LegalCategory =
   | 'data-ai'
 
 /** Current standing of the norm itself. */
-export type LegalEffectiveStatus = 'vigente' | 'modificada' | 'derogada' | 'verification-required'
+export type LegalEffectiveStatus = 'vigente' | 'modificada' | 'en-tramite' | 'derogada' | 'verification-required'
 
 /** Confidence on the source we link to, never on the legal interpretation. */
 export type LegalSourceStatus = 'official-verified' | 'verification-required'

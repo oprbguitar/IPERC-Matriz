@@ -19,64 +19,21 @@
 .simulator .sim-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 @media (min-width: 900px) { .simulator .sim-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } }
 .simulator .sim-scene { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-.simulator .sim-scene svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.simulator .sim-scene { height: clamp(320px, 62vh, 640px); }
+.simulator .page-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between; }
+.simulator .sim-eng h2 { margin-top: 14px; }
+.simulator .sim-eng-total { margin: 0 0 8px; font-size: 14px; }
+.simulator .sim-eng-empty { font-size: 13.5px; color: var(--text-soft); }
+.simulator .sim-eng-ctl { display: grid; gap: 6px; margin-bottom: 12px; }
+.simulator .sim-eng-ctl label { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; cursor: pointer; padding: 6px 0; }
+.simulator .sim-eng-ctl input { width: 18px; height: 18px; flex: none; accent-color: var(--blue); }
+.simulator .sim-eng-ctl em { font-style: normal; color: var(--text-muted); white-space: nowrap; }
+@media (max-width: 640px) {
+  .simulator .sim-scene { height: 52vh; min-height: 300px; }
+  .simulator .tab-switch { flex-wrap: nowrap; overflow-x: auto; }
+  .simulator .tab-switch button { white-space: nowrap; }
+}
 .simulator .sim-hint { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--text-muted); margin: 8px 0; }
-
-/* Escena */
-.simulator .sim-floor { fill: var(--surface-muted); stroke: var(--border-strong); stroke-width: 1; }
-.simulator .sim-grid { fill: none; stroke: var(--border); stroke-width: 0.6; }
-.simulator .sim-wall-l { fill: color-mix(in srgb, var(--surface-soft) 85%, var(--blue-soft)); stroke: var(--border-strong); }
-.simulator .sim-wall-r { fill: color-mix(in srgb, var(--surface-soft) 95%, var(--blue-soft)); stroke: var(--border-strong); }
-.simulator .sf-t { fill: var(--c); }
-.simulator .sf-l { fill: color-mix(in srgb, var(--c) 80%, #000); }
-.simulator .sf-r { fill: color-mix(in srgb, var(--c) 66%, #000); }
-.simulator .sf-t, .simulator .sf-l, .simulator .sf-r { stroke: color-mix(in srgb, var(--text) 28%, transparent); stroke-width: 0.6; stroke-linejoin: round; }
-.simulator .sim-cable { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.simulator .sim-seam { fill: none; stroke: color-mix(in srgb, var(--text) 45%, transparent); stroke-width: 1; }
-.simulator .sim-bar { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
-.simulator .sim-brace, .simulator .sim-wrap { fill: none; stroke: var(--text-soft); stroke-width: 1.6; }
-.simulator .sim-wrap { stroke: var(--blue); stroke-width: 2; }
-.simulator .sim-path { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 5; }
-.simulator .sim-blind { fill: none; stroke: color-mix(in srgb, var(--text-muted) 70%, transparent); stroke-width: 2; }
-.simulator .sim-window { fill: var(--sky-soft); stroke: var(--border-strong); }
-.simulator .sim-dock { fill: color-mix(in srgb, var(--text-muted) 25%, var(--surface)); stroke: var(--border-strong); }
-.simulator .sim-door { fill: color-mix(in srgb, var(--green) 25%, var(--surface)); stroke: var(--green); stroke-width: 1.2; }
-.simulator .sim-strip { fill: color-mix(in srgb, var(--green) 25%, transparent); stroke: var(--green); stroke-width: 1.4; stroke-dasharray: 5 3; }
-.simulator .sim-lane { fill: color-mix(in srgb, var(--green) 35%, transparent); stroke: var(--green); stroke-dasharray: 4 3; }
-.simulator .sim-line-y { fill: none; stroke: var(--amber); stroke-width: 3; stroke-dasharray: 10 5; }
-.simulator .sim-beam { fill: color-mix(in srgb, var(--amber) 28%, transparent); }
-.simulator .sim-glare-spot { fill: rgba(255, 255, 255, 0.85); }
-.simulator .sim-lampglow { fill: color-mix(in srgb, var(--amber) 35%, transparent); }
-.simulator .sim-liquid { fill: color-mix(in srgb, var(--sky) 55%, transparent); stroke: var(--sky); stroke-width: 1; }
-.simulator .sim-drip { fill: none; stroke: var(--sky); stroke-width: 2; stroke-dasharray: 3 3; }
-.simulator .sim-aframe { fill: var(--amber); stroke: var(--text); stroke-width: 0.8; }
-.simulator .sim-ghost { fill: none; stroke: var(--text-muted); stroke-dasharray: 3 3; opacity: 0.5; }
-.simulator .sim-led { fill: var(--green); }
-.simulator .sim-bolt { fill: var(--amber); stroke: var(--text); stroke-width: 0.6; }
-.simulator .sim-weight { fill: var(--surface); stroke: var(--red); }
-.simulator .sim-weight-t { font-size: 9px; font-weight: 700; fill: var(--red); text-anchor: middle; }
-.simulator .sim-person line { stroke: var(--blue-dark); stroke-width: 7; stroke-linecap: round; }
-.simulator .sim-person circle { fill: var(--amber); stroke: var(--text); stroke-width: 0.8; }
-.simulator .sim-person.hv line { stroke: var(--amber); }
-.simulator .sim-sign { stroke: var(--surface); stroke-width: 1; }
-.simulator .sim-sign-t { font-size: 7px; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.simulator .sg-prohibicion, .simulator .sg-incendios { fill: var(--red); }
-.simulator .sg-obligacion { fill: var(--blue); }
-.simulator .sg-advertencia { fill: var(--amber); }
-.simulator .sg-emergencia { fill: var(--green); }
-
-/* Marcadores */
-.simulator .sim-marker { cursor: pointer; }
-.simulator .sim-marker .hit { fill: transparent; }
-.simulator .sim-marker .core { stroke: #fff; stroke-width: 2; fill: var(--lv); }
-.simulator .sim-marker .num { font-size: 11px; font-weight: 800; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.simulator .sim-marker .pulse { fill: none; stroke: var(--lv); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: simPulse 1.8s ease-out infinite; }
-.simulator .sim-marker.sel .core { stroke: var(--text); stroke-width: 3; }
-.simulator .sim-marker:focus { outline: none; }
-.simulator .sim-marker:focus-visible .core { stroke: var(--blue-dark); stroke-width: 3.5; }
-@keyframes simPulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
-.simulator .sim-flicker { animation: simFlicker 1.2s steps(2, jump-none) infinite; }
-@keyframes simFlicker { 50% { opacity: 0.45; } }
 
 /* Niveles */
 .simulator .lv-trivial { --lv: var(--green); }
@@ -145,9 +102,4 @@
   .simulator .sim-report { display: block; position: absolute; left: 0; top: 0; width: 100%; padding: 12mm; background: #fff; color: #000; font-size: 11pt; }
   .simulator .sim-report .sim-level { background: none; color: #000; border: 1px solid #000; }
   .simulator .sim-report article { break-inside: avoid; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .simulator .sim-marker .pulse, .simulator .sim-flicker { animation: none; }
-  .simulator .sim-marker .pulse { opacity: 0.4; }
 }

@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## 2026-12-25 · Ambientes 3D, reglamento en trámite y matriz IPERC
+
+- Simulador en 3D modelado en Blender: oficina, almacén logístico, planta metalmecánica y planta de confecciones (26 peligros). Cada control aplicado cambia la escena y el riesgo.
+- Visor 3D en la portada y vista «Instalada en 3D» para las señales.
+- Vista de ingeniería opcional: mapa probabilidad × severidad, índices y variación.
+- Proyecto de nuevo Reglamento de la Ley 29783 (R.M. 395-2026-TR) incorporado como **en trámite, no vigente**, con comparador «Rige hoy / Propone».
+- Cinta superior con marco vigente, novedades y normas en trámite; toma novedades de `GET /api/novedades`.
+- Nueve plantillas preparadas para el proyecto; la plantilla IPERC detallada usa ahora el método de la R.M. 050-2013-TR.
+- «Implementar → Matriz IPERC» reemplaza al generador por palabras clave: evaluación completa, controles con responsable, plazo y evidencia, revisión técnica y Excel con fórmulas. El espacio anterior se conserva en `#/herramientas?clasico=1` para los proyectos guardados.
+
 ## 2026-11-07 · Explorador de Riesgos y Controles
 
 ### Incorporaciones

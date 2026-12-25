@@ -26,6 +26,9 @@ interface Seed {
   related?: string[]
   notes?: string
   modified?: boolean
+  /** Proyecto normativo: todavía no rige. */
+  pending?: boolean
+  verifiedAt?: string
 }
 
 const seeds: Seed[] = [
@@ -244,7 +247,7 @@ export const extendedLegalNorms: LegalNorm[] = [...seeds, ...UPDATE_SEEDS].map((
   module: seed.module ?? 'general',
   authority: seed.authority,
   publicationDate: seed.publicationDate,
-  effectiveStatus: seed.modified ? 'modificada' : 'vigente',
+  effectiveStatus: seed.pending ? 'en-tramite' : seed.modified ? 'modificada' : 'vigente',
   sourceStatus: 'official-verified',
   officialPageUrl: seed.url,
   officialDocumentUrl: seed.documentUrl,
@@ -256,6 +259,6 @@ export const extendedLegalNorms: LegalNorm[] = [...seeds, ...UPDATE_SEEDS].map((
   obligationKind: seed.kind,
   relatedNormIds: seed.related,
   relatedRouteId: 'obligaciones',
-  lastVerifiedAt: VERIFIED_AT,
+  lastVerifiedAt: seed.verifiedAt ?? VERIFIED_AT,
   notes: seed.notes ?? 'Verifique el texto consolidado vigente en la fuente oficial antes de citar un artículo.',
 }))

@@ -142,6 +142,18 @@ export async function collectAlerts(env: AlertsEnv): Promise<Array<{ source: str
   return report
 }
 
+/** Titulares oficiales recientes para la cinta pública: solo título, fecha y enlace a la fuente. */
+export async function publicNovelties(env: AlertsEnv): Promise<Response> {
+  await ensureAlertsSchema(env)
+  const rows = await env.DB.prepare(
+    `SELECT url, title, published FROM norm_alerts
+     WHERE scope = 'peru' AND source LIKE '%normas' AND score >= 3 AND published >= ? ORDER BY published DESC LIMIT 5`,
+  ).bind(new Date(Date.now() - 45 * 86_400_000).toISOString()).all()
+  return new Response(JSON.stringify({ novedades: rows.results }), {
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=1800' },
+  })
+}
+
 export async function listAlerts(env: AlertsEnv, url: URL): Promise<Response> {
   await ensureAlertsSchema(env)
   const scope = url.searchParams.get('scope')

@@ -1,0 +1,28 @@
+.v3d { position: relative; width: 100%; height: 100%; min-height: 260px; overflow: hidden; border-radius: inherit; background: radial-gradient(120% 90% at 50% 20%, #f4f8fb 0%, #dfe9f0 55%, #c6d5e0 100%); isolation: isolate; }
+.v3d canvas, .v3d-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v3d-poster { object-fit: contain; transition: opacity .35s; }
+.v3d canvas { opacity: 0; transition: opacity .35s; cursor: grab; outline: none; }
+.v3d canvas:active { cursor: grabbing; }
+.v3d.is-ready canvas { opacity: 1; }
+.v3d.is-ready .v3d-poster { opacity: 0; }
+.v3d-status, .v3d-hint { position: absolute; left: 12px; bottom: 12px; margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgb(12 32 54 / 78%); color: #fff; font-size: .78rem; line-height: 1.2; pointer-events: none; }
+.v3d-hint { background: rgb(255 255 255 / 82%); color: #22384d; animation: v3d-hint 6s forwards; }
+@keyframes v3d-hint { 80% { opacity: 1; } 100% { opacity: 0; } }
+.v3d-start { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: rgb(12 32 54 / 88%); color: #fff; font: 700 .92rem Inter Variable, Inter, sans-serif; cursor: pointer; }
+.v3d-tools { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
+.v3d-tools button { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgb(20 50 80 / 14%); border-radius: 10px; background: rgb(255 255 255 / 90%); color: #16324d; cursor: pointer; }
+.v3d-tools button:hover { background: #fff; color: #0b5cad; }
+.v3d-pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.v3d-pin { position: absolute; left: 0; top: 0; display: flex; align-items: center; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; --pin: #0b5cad; will-change: transform; }
+.v3d-pin::before { content: ''; position: absolute; inset: -8px; }
+.v3d-pin span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff; background: var(--pin); color: #fff; font: 700 .78rem/1 Inter Variable, Inter, sans-serif; box-shadow: 0 2px 8px rgb(8 26 46 / 38%); }
+.v3d-pin em { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; padding: 4px 9px; border-radius: 8px; background: rgb(12 32 54 / 92%); color: #fff; font: 600 .76rem/1.25 Inter Variable, Inter, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s; }
+.v3d-pin:hover, .v3d-pin:focus-visible, .v3d-pin.is-active { z-index: 2; }
+.v3d-pin:hover em, .v3d-pin:focus-visible em, .v3d-pin.is-active em { opacity: 1; }
+.v3d-pin.is-active span { outline: 3px solid rgb(255 255 255 / 75%); scale: 1.14; }
+.v3d-pin[data-tone='trivial'], .v3d-pin[data-tone='tolerable'] { --pin: #15803d; }
+.v3d-pin[data-tone='moderado'] { --pin: #b45309; }
+.v3d-pin[data-tone='importante'] { --pin: #c2410c; }
+.v3d-pin[data-tone='intolerable'] { --pin: #b91c1c; }
+@media (max-width: 640px) { .v3d-pin span { width: 26px; height: 26px; } .v3d-tools button { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .v3d canvas, .v3d-poster { transition: none; } .v3d-hint { animation: none; } }

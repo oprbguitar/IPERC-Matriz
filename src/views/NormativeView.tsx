@@ -1,4 +1,6 @@
 import { CalendarCheck, ChevronDown, LayoutGrid, List, Search } from 'lucide-react'
+import { ReformPanel } from '../components/ReformPanel'
+import { REFORM } from '../data/reform2026'
 import { NormLinks } from '../components/NormLinks'
 import { ARTICLES } from '../catalog'
 import { normDetail } from '../data/normDetails'
@@ -96,6 +98,7 @@ export function NormativeView({ focusNormId, onNavigate, section = 'peru' }: Nor
         </Suspense>
       ) : (
       <>
+      <ReformPanel key={focusNormId} open={focusNormId === REFORM.id} />
       <div className="filter-row">
         <label className="search-field">
           <Search size={16} aria-hidden="true" />

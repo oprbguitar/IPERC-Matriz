@@ -119,6 +119,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   { year: 2024, title: 'UIT S/ 5,150', branch: 'fiscalizacion', summary: 'Las multas se recalculan cada año con la nueva UIT.', impact: 'Contingencias crecientes.' },
   { year: 2025, title: 'UIT S/ 5,350 y nuevo reglamento de datos personales', branch: 'digital', summary: 'D.S. N.° 016-2024-JUS entra en vigor: más exigencias sobre datos sensibles, incluidos los de salud.', impact: 'La gestión digital de SST debe proteger los datos médicos.', normId: 'law-29733' },
   { year: 2026, title: 'Ley de la Silla (Ley N.° 32721)', branch: 'higiene', summary: 'Derecho al descanso sentado y alternancia de postura en puestos con bipedestación prolongada (3 horas o más); adecuación del RISST.', impact: 'La ergonomía de retail, salud, banca y vigilancia pasa al centro de la fiscalización.' },
+  { year: 2026, title: 'Proyecto de nuevo Reglamento de SST (en trámite)', branch: 'base', summary: 'La R.M. 395-2026-TR publica para comentarios el reglamento que reemplazaría al D.S. 005-2012-TR.', impact: 'Aún no rige. Conviene preparar EPP certificado, exámenes médicos, contratistas y Comité.', normId: 'rm-395-2026-tr' },
   { year: 2026, title: 'UIT S/ 5,500 y SST asistida por IA', branch: 'digital', summary: 'Multa máxima por accidente mortal en gran empresa ~S/ 288,915. Las áreas SST adoptan agentes de IA.', impact: 'La prevención se gestiona con datos, alertas y automatización.' },
 ]
 

@@ -32,7 +32,7 @@ import {
   type Guard,
 } from './accounts'
 import { handleAi, handlePremiumAi } from './ai'
-import { collectAlerts, listAlerts } from './alerts'
+import { collectAlerts, listAlerts, publicNovelties } from './alerts'
 import { pingIndexNow, seoResponse, withSecurityHeaders } from './seo'
 import { handleCatalog } from './catalogApi'
 import { hashPassword, randomToken, sha256, verifyPassword } from './crypto'
@@ -107,6 +107,7 @@ async function route(request: Request, env: Env, url: URL): Promise<Response> {
   if (pathname === '/api/health') return json({ ok: true, service: 'observatorio-sst', time: new Date().toISOString() })
 
   if (pathname === '/api/stats' && method === 'GET') return getStats(env)
+  if (pathname === '/api/novedades' && method === 'GET') return publicNovelties(env)
   if (pathname.startsWith('/api/downloads/') && method === 'POST') {
     return countDownload(env, decodeURIComponent(pathname.slice('/api/downloads/'.length)))
   }

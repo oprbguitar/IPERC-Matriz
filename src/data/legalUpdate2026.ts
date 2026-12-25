@@ -27,12 +27,44 @@ export interface UpdateSeed {
   related?: string[]
   notes?: string
   modified?: boolean
+  /** Proyecto normativo: todavía no rige. */
+  pending?: boolean
+  verifiedAt?: string
 }
 
 const MTPE = 'Ministerio de Trabajo y Promoción del Empleo'
 const MINSA = 'Ministerio de Salud'
 
 export const UPDATE_SEEDS: UpdateSeed[] = [
+  // ---------- En trámite ----------
+  {
+    id: 'rm-395-2026-tr',
+    shortName: 'R.M. N.° 395-2026-TR',
+    officialTitle: 'R.M. N.° 395-2026-TR, dispone la publicación del proyecto de decreto supremo que aprueba el Reglamento de la Ley N.° 29783, Ley de Seguridad y Salud en el Trabajo',
+    category: 'general-sst',
+    authority: 'Ministerio de Trabajo y Promoción del Empleo',
+    publicationDate: '2026-12-17',
+    url: 'https://www.gob.pe/institucion/mtpe/normas-legales/8948269-395-2026-tr',
+    documentUrl: 'https://cdn.www.gob.pe/uploads/document/file/11144026/8948269-reglamento-ley-29783-sst.pdf',
+    summary:
+      'Proyecto que reemplazaría por completo el reglamento de la Ley 29783. No está aprobado: mientras no se publique el decreto supremo sigue vigente el D.S. 005-2012-TR.',
+    regulates: [
+      'Proyecto de 113 artículos en 8 títulos; al aprobarse derogaría el D.S. 005-2012-TR.',
+      'EPP con ficha técnica en español y documento de cumplimiento de norma técnica (art. 90).',
+      'Exámenes médicos: periodicidad fijada por el médico, con tope de dos años o de uno en alto riesgo (art. 93), y conservación por 40 años (art. 36).',
+      'Verificación, coordinación y evidencia sobre contratistas (art. 95).',
+      'Investigación y correctivos del accidente mortal en 10 días (art. 82.3).',
+      'Comité: capacitación especializada en 60 días, sesiones virtuales o híbridas y libro de actas digital (arts. 52 a 67).',
+      'Exigibilidad escalonada: varias reglas a los 90 días hábiles y la acreditación de EPP a los 360 días (DCT 6.ª y 7.ª).',
+    ],
+    appliesTo: ['Empleadores públicos y privados, cuando se apruebe'],
+    topics: ['reglamento', 'proyecto normativo', 'en trámite', 'EPP', 'exámenes médicos', 'comité', 'contratistas'],
+    kind: 'pendiente-verificacion',
+    related: ['law-29783', 'ds-005-2012-tr'],
+    notes: 'Comentarios por 15 días calendario desde el día siguiente de su publicación (hasta el 01/01/2027, cálculo propio) a sat@trabajo.gob.pe. El texto final puede variar.',
+    pending: true,
+    verifiedAt: '2026-12-25',
+  },
   // ---------- 2026 ----------
   {
     id: 'law-32721',

@@ -460,6 +460,7 @@ export function ToolsWorkspace({ onBackToSite, onOpenGuide }: { onBackToSite: ()
           title={activeTitle}
           profile={profile}
           expertMode={expertMode}
+          onExpert={() => setView('matrix')}
           setExpertMode={setExpertMode}
           saveState={saveState}
           onSave={handleManualSave}
@@ -629,6 +630,7 @@ function TopBar({
   title,
   profile,
   expertMode,
+  onExpert,
   setExpertMode,
   saveState,
   onSave,
@@ -639,6 +641,7 @@ function TopBar({
   title: string
   profile: CompanyProfile
   expertMode: boolean
+  onExpert: () => void
   setExpertMode: (value: boolean) => void
   saveState: string
   onSave: () => void
@@ -671,7 +674,7 @@ function TopBar({
             onFocus={onSearch}
           />
         </form>
-        <button type="button" className={`expert-toggle ${expertMode ? 'on' : ''}`} onClick={() => setExpertMode(!expertMode)} aria-pressed={expertMode}>
+        <button type="button" className={`expert-toggle ${expertMode ? 'on' : ''}`} onClick={() => { setExpertMode(!expertMode); if (!expertMode) onExpert() }} aria-pressed={expertMode}>
           <span>Modo experto</span><i />
         </button>
         <button type="button" className="primary-neon compact" onClick={onSave} disabled={saveState === 'saving'}>
