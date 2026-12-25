@@ -2,6 +2,7 @@ import { ARTICLES, findArticle, findInfraction, FORMATS, OBLIGATIONS, ORGANIZATI
 import { findNorm } from '../data/legalDatabase'
 import { orgValue, type OrgData } from './orgStore'
 import { extraTemplates } from './adaptedTemplates'
+import { reformTemplates } from './reformTemplates'
 
 /**
  * Plantillas avanzadas descargables (Word, Excel, PDF).
@@ -35,11 +36,18 @@ const orgBlock = () =>
 
 const signatures = `\n\n## Firmas\n\n| Elaborado | Revisado | Aprobado |\n|---|---|---|\n| Nombre: | Nombre: | Nombre: |\n| Cargo: | Cargo: | Cargo: |\n| Firma y fecha: | Firma y fecha: | Firma y fecha: |`
 
+/** Artículos citados en plantillas que aún no tienen ficha propia en el catálogo. */
+const EXTRA_BASIS: Record<string, string> = {
+  'ley29783-art42': 'Ley N.° 29783 Art. 42 — Investigación de accidentes, enfermedades e incidentes: el empleador investiga las causas para corregirlas y evitar que se repitan.',
+  'ley29783-art60': 'Ley N.° 29783 Art. 60 — Equipos para la protección: el empleador proporciona EPP adecuado al trabajo y al riesgo, y verifica su uso efectivo.',
+}
+
 export function basisLines(normIds: string[], articleIds: string[]): string[] {
-  const articles = articleIds
-    .map((id) => findArticle(id))
-    .filter(Boolean)
-    .map((article) => `${findNorm(article!.normId)?.shortName ?? ''} ${article!.label} — ${article!.title}: ${article!.plainLanguage}`)
+  const articles = articleIds.flatMap((id) => {
+    const article = findArticle(id)
+    if (article) return [`${findNorm(article.normId)?.shortName ?? ''} ${article.label} — ${article.title}: ${article.plainLanguage}`]
+    return EXTRA_BASIS[id] ? [EXTRA_BASIS[id]] : []
+  })
   const norms = normIds.filter((id) => !articleIds.some((articleId) => findArticle(articleId)?.normId === id)).map((id) => findNorm(id)?.shortName ?? id)
   return [...articles, ...norms.map((norm) => `${norm} (referencia general; validar artículo aplicable)`)]
 }
@@ -106,7 +114,7 @@ function composite(): AdvancedTemplate[] {
     '',
   ])
 
-  const ipercColumns = ['N.°', 'Proceso', 'Actividad', 'Tarea', 'Rutinaria (S/N)', 'Puesto', 'Peligro', 'Riesgo', 'Consecuencia', 'P', 'S', 'E', 'Nivel inicial', 'Controles existentes', 'Control propuesto', 'Jerarquía', 'Residual proyectado', 'Residual verificado', 'Evidencia de verificación', 'Responsable', 'Plazo']
+  const ipercColumns = ['N.°', 'Proceso', 'Actividad', 'Tarea', 'Rutinaria (S/N)', 'Puesto', 'Peligro', 'Riesgo', 'Consecuencia', 'Controles existentes', 'Personas expuestas (1-3)', 'Procedimientos (1-3)', 'Capacitación (1-3)', 'Exposición (1-3)', 'Probabilidad (suma)', 'Severidad (1-3)', 'P × S', 'Nivel', '¿Significativo?', 'Control propuesto', 'Jerarquía', 'P × S residual proyectado', 'P × S residual verificado', 'Evidencia de verificación', 'Responsable', 'Plazo']
 
   const programColumns = ['N.°', 'Objetivo', 'Actividad', 'Responsable', 'Recursos / presupuesto', 'Indicador', ...MONTHS, 'Estado']
   const programSeed = [
@@ -153,7 +161,7 @@ function composite(): AdvancedTemplate[] {
       topic: 'iperc',
       summary: `${ipercColumns.length - 1} columnas: proceso a plazo, con residual proyectado y verificado separados.`,
       basis: basisLines(['ds-005-2012-tr'], ['ley29783-art57', 'ds005-art77-2020', 'ley29783-art21', 'ds005-art82']),
-      markdown: document('Matriz IPERC detallada', 'Identificar peligros, evaluar riesgos por puesto y definir controles; el residual verificado solo se completa con evidencia.', basisLines(['ds-005-2012-tr'], ['ley29783-art57', 'ds005-art77-2020', 'ley29783-art21']), `## 3. Instrucciones\n\n- P (probabilidad), S (severidad) y E (exposición) en escala 1 a 5; nivel = P × S × E.\n- Jerarquía: eliminación, sustitución, ingeniería, administrativos, EPP.\n- **Residual proyectado**: estimación si se ejecuta el control. **Residual verificado**: solo tras ejecución y evidencia.\n\n## 4. Matriz\n\n${table(ipercColumns, blankRows(ipercColumns))}`, 'Conservar como sustento de gestión preventiva (versiones históricas incluidas).'),
+      markdown: document('Matriz IPERC detallada', 'Identificar peligros, evaluar riesgos por puesto y definir controles; el residual verificado solo se completa con evidencia.', basisLines(['ds-005-2012-tr'], ['ley29783-art57', 'ds005-art77-2020', 'ley29783-art21']), `## 3. Instrucciones\n\n- Método referencial 3 de la R.M. 050-2013-TR: probabilidad = personas expuestas + procedimientos + capacitación + exposición, cada índice de 1 a 3 (total de 4 a 12).\n- Severidad de 1 a 3. Riesgo = probabilidad × severidad.\n- Niveles: trivial 4; tolerable 5 a 8; moderado 9 a 16; importante 17 a 24; intolerable 25 a 36. Desde moderado se considera significativo.\n- Jerarquía: eliminación, sustitución, ingeniería, administrativos, EPP.\n- **Residual proyectado**: estimación si se ejecuta el control. **Residual verificado**: solo tras ejecución y evidencia.\n\n## 4. Matriz\n\n${table(ipercColumns, blankRows(ipercColumns))}`, 'Conservar como sustento de gestión preventiva (versiones históricas incluidas).'),
       sheet: { columns: ipercColumns, rows: blankRows(ipercColumns, 25) },
     },
     {
@@ -205,5 +213,5 @@ function composite(): AdvancedTemplate[] {
 export function advancedTemplates(org: OrgData = {}): AdvancedTemplate[] {
   ORG = org
   const fromCatalog = FORMATS.filter((format) => format.origin === 'propio' && (format.columns || format.fields)).map(fromFormat)
-  return [...composite(), ...extraTemplates(org), ...fromCatalog]
+  return [...composite(), ...extraTemplates(org), ...reformTemplates(), ...fromCatalog]
 }

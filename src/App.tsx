@@ -43,6 +43,7 @@ import type { ObligationsTab } from './views/ObligationsView'
 
 // Cada espacio se descarga solo cuando se visita: la portada carga mucho más rápido.
 const ToolsWorkspace = lazy(() => import('./tools/ToolsWorkspace').then((module) => ({ default: module.ToolsWorkspace })))
+const IpercView = lazy(() => import('./views/IpercView'))
 const EvolutionView = lazy(() => import('./views/EvolutionView'))
 const LibraryView = lazy(() => import('./views/LibraryView'))
 const NormativeView = lazy(() => import('./views/NormativeView'))
@@ -88,7 +89,11 @@ function viewFromHash(): SiteViewId {
   return isSiteView(value) ? value : 'inicio'
 }
 
+/** El espacio anterior de herramientas se conserva para abrir los proyectos ya guardados. */
+const classicTools = () => window.location.hash.includes('clasico=1')
+
 function App() {
+  const [classic, setClassic] = useState(classicTools)
   const [view, setView] = useState<SiteViewId>(viewFromHash)
   const [readerGuideId, setReaderGuideId] = useState<string | undefined>(undefined)
   const [editorFormatId, setEditorFormatId] = useState<string | undefined>(undefined)
@@ -162,6 +167,7 @@ function App() {
     if (!window.location.hash) window.history.replaceState({ view }, '', `#/${view}`)
     const onPop = () => {
       setView(viewFromHash())
+      setClassic(classicTools())
       setOpenCard(null)
     }
     window.addEventListener('popstate', onPop)
@@ -172,6 +178,7 @@ function App() {
   const navigate = useCallback((next: SiteViewId) => {
     if (viewFromHash() !== next) window.history.pushState({ view: next }, '', `#/${next}`)
     setView(next)
+    setClassic(false)
     setOpenCard(null)
   }, [])
 
@@ -235,7 +242,7 @@ function App() {
     </>
   )
 
-  if (view === 'herramientas' && !locked) {
+  if (view === 'herramientas' && classic && !locked) {
     return (
       <>
         <Suspense fallback={<p className="empty-note">Cargando herramientas…</p>}>
@@ -249,7 +256,7 @@ function App() {
 
   return (
     <div className="site-shell">
-      <SiteHeader active={view} onNavigate={navigate} onSearch={openSearch} user={user} premiumPercent={premiumPercent} />
+      <SiteHeader active={view} onNavigate={navigate} onSearch={openSearch} onOpenNorm={openNorm} user={user} premiumPercent={premiumPercent} />
       <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} onSelect={handleSearch} />
       {view !== 'inicio' && <PageTrail view={view} onNavigate={navigate} />}
 
@@ -274,6 +281,7 @@ function App() {
             signedIn={Boolean(user)}
           />
         )}
+        {view === 'herramientas' && !locked && <IpercView onNavigate={navigate} onOpenGuide={openGuide} />}
         {view === 'evolucion' && <EvolutionView onOpenNorm={openNorm} />}
         {view === 'explorador' && <PreventionView onOpenNorm={openNorm} onNavigate={navigate} focusTopicId={focusTopicId} onFocusConsumed={consumeTopicFocus} />}
         {view === 'visor' && <SsomaVisorView onOpenNorm={openNorm} onNavigate={navigate} />}

@@ -1,0 +1,22 @@
+{
+ "senal3d": {
+  "room": 2.7399,
+  "props": 2.3618
+ },
+ "oficina": {
+  "room": 1.8892,
+  "props": 2.0031
+ },
+ "almacen": {
+  "room": 3.0475,
+  "props": 2.782
+ },
+ "metalmecanica": {
+  "room": 3.0708,
+  "props": 3.145
+ },
+ "confecciones": {
+  "room": 2.2427,
+  "props": 2.5576
+ }
+}

@@ -1,4 +1,5 @@
 import { ArrowRight, BadgeCheck, BarChart3, BookOpen, Boxes, ChevronRight, Crown, Download, FileSpreadsheet, FileText, FileType2, GraduationCap, History, Library, Microscope, Route, Scale, ShieldCheck, Tags, TriangleAlert, Workflow } from 'lucide-react'
+import { HomeStage } from '../components/HomeStage'
 import { LegalReference } from '../components/LegalReference'
 import { GUIDES } from '../data/guides'
 import { findNorm, LEGAL_CATALOGUE_VERIFIED_AT } from '../data/legalDatabase'
@@ -17,14 +18,14 @@ import {
 import { assetUrl } from '../lib/assets'
 
 /** Normas que se listan en la portada (con desplazamiento interno). */
-const HOME_NORM_IDS = ['law-29783', 'ds-005-2012-tr', 'rm-050-2013-tr', 'law-30222', 'ds-002-2020-tr', 'law-32721', 'ds-003-2026-sa', 'rm-245-2021-tr', 'rm-375-2008-tr', 'rm-312-2011-minsa', 'ds-003-98-sa', 'ds-014-2013-tr', 'ds-019-2006-tr', 'law-31572', 'ds-011-2019-tr', 'ds-024-2016-em', 'dl-1278', 'law-28611']
+const HOME_NORM_IDS = ['rm-395-2026-tr', 'law-29783', 'ds-005-2012-tr', 'rm-050-2013-tr', 'law-30222', 'ds-002-2020-tr', 'law-32721', 'ds-003-2026-sa', 'rm-245-2021-tr', 'rm-375-2008-tr', 'rm-312-2011-minsa', 'ds-003-98-sa', 'ds-014-2013-tr', 'ds-019-2006-tr', 'law-31572', 'ds-011-2019-tr', 'ds-024-2016-em', 'dl-1278', 'law-28611']
 
 /** Accesos directos: toda la plataforma a un clic desde la portada. */
 const QUICK_ACCESS: Array<{ view: string; label: string; hint: string; icon: typeof Route; tone: string }> = [
   { view: 'explorador', label: 'Riesgos y controles', hint: 'Fichas por peligro, EPP, instrumentos y visor de ambientes', icon: ShieldCheck, tone: 'blue' },
   { view: 'senales?sec=senales', label: 'Señales', hint: 'Catálogo NTP 399.010-1 e ISO 7010 para imprimir', icon: TriangleAlert, tone: 'amber' },
   { view: 'senales?sec=etiquetas', label: 'Etiquetas operativas', hint: 'LOTO, andamios, extintores e inspecciones', icon: Tags, tone: 'red' },
-  { view: 'simulador', label: 'Simulador', hint: 'Recorra ambientes de trabajo y detecte peligros', icon: Boxes, tone: 'teal' },
+  { view: 'simulador', label: 'Simulador', hint: 'Recorra cuatro ambientes en 3D y detecte peligros', icon: Boxes, tone: 'teal' },
   { view: 'estadisticas', label: 'Accidentes MTPE', hint: 'Estadística oficial con lectura técnica', icon: BarChart3, tone: 'blue' },
   { view: 'diagramas', label: 'Diagramas', hint: 'PHVA, IPERC, accidentes, residuos y emergencias', icon: Workflow, tone: 'violet' },
   { view: 'visor', label: 'Visor SSOMA', hint: 'Normas SST y ambientales en detalle, cuadros y químicos', icon: Microscope, tone: 'teal' },
@@ -95,23 +96,7 @@ export function HomeView({ onNavigate, onOpenRouteCard, onOpenNorm, onOpenGuide 
             <li><span className="tone-green" aria-hidden="true"><BookOpen size={16} /></span><b>{GUIDES.length}</b><small>Guías</small></li>
           </ul>
         </div>
-        <figure className="hv-hero-art">
-          <picture>
-            <source srcSet={assetUrl('assets/hero-sst-campo.webp')} type="image/webp" />
-            <img
-              src={assetUrl('assets/hero-sst-campo.jpg')}
-              width={1240}
-              height={768}
-              alt="Una supervisora y un supervisor de seguridad, con casco y chaleco, revisan una lista de verificación en una nave industrial."
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-          <figcaption>
-            <span className="hv-live"><span aria-hidden="true" /> Inspección en planta</span>
-            <span className="hv-art-title"><small>Jerarquía de controles</small><b>Eliminar · sustituir · ingeniería · administrativos · EPP</b></span>
-          </figcaption>
-        </figure>
+        <HomeStage />
       </section>
 
       <nav className="hv-quick" aria-label="Accesos directos">
@@ -192,7 +177,7 @@ export function HomeView({ onNavigate, onOpenRouteCard, onOpenNorm, onOpenGuide 
                 <li key={id}>
                   <button type="button" onClick={() => onOpenNorm(id)}>
                     <span className="norm-chip" aria-hidden="true"><Scale size={15} /></span>
-                    <span><b>{norm.shortName}</b><small>{shorten(norm.plainLanguageSummary)}</small></span>
+                    <span><b>{norm.shortName}{norm.effectiveStatus === 'en-tramite' && <i className="hv-new">En trámite</i>}</b><small>{shorten(norm.plainLanguageSummary)}</small></span>
                     <ChevronRight size={15} aria-hidden="true" />
                   </button>
                 </li>

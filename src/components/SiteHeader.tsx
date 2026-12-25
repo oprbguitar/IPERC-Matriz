@@ -1,13 +1,15 @@
-import { BadgeCheck, ChevronDown, Crown, Menu, Search, ShieldCheck, UserRound, X } from 'lucide-react'
+import { ChevronDown, Crown, Menu, Search, UserRound, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { NAV_ITEMS, spaceOf, spacesFor, type SiteViewId, type SpaceId } from '../data/platformContent'
 import type { ApiUser } from '../lib/api'
 import { assetUrl } from '../lib/assets'
+import { NormTicker } from './NormTicker'
 
 interface SiteHeaderProps {
   active: SiteViewId
   onNavigate: (view: SiteViewId) => void
   onSearch: () => void
+  onOpenNorm: (normId: string) => void
   user: ApiUser | null
   premiumPercent: number | null
 }
@@ -19,7 +21,7 @@ const itemOf = (id: SiteViewId) => NAV_ITEMS.find((item) => item.id === id)
  * explica cada una). Se abre al pasar el cursor o con clic/teclado y se cierra con Escape
  * o al hacer clic fuera. En móvil, el mismo árbol aparece en el menú hamburguesa.
  */
-export function SiteHeader({ active, onNavigate, onSearch, user, premiumPercent }: SiteHeaderProps) {
+export function SiteHeader({ active, onNavigate, onSearch, onOpenNorm, user, premiumPercent }: SiteHeaderProps) {
   const [openMenu, setOpenMenu] = useState(false)
   const [openSpace, setOpenSpace] = useState<SpaceId | null>(null)
   const [scrolled, setScrolled] = useState(false)
@@ -72,16 +74,7 @@ export function SiteHeader({ active, onNavigate, onSearch, user, premiumPercent 
 
   return (
     <header className={`site-header spaced ${scrolled ? 'scrolled' : ''}`}>
-      <div className="site-ticker" role="note" aria-label="Marco normativo">
-        <p>
-          <span className="ticker-dot" aria-hidden="true" />
-          <b>Marco vigente:</b> Ley N.° 29783, D.S. N.° 005-2012-TR y formatos R.M. N.° 050-2013-TR
-        </p>
-        <span className="ticker-meta">
-          <span><BadgeCheck size={13} aria-hidden="true" /> Enlaces oficiales verificados</span>
-          <span><ShieldCheck size={13} aria-hidden="true" /> Seguridad · salud · ambiente</span>
-        </span>
-      </div>
+      <NormTicker onOpenNorm={onOpenNorm} />
       <div className="header-row">
         <button type="button" className="site-brand" onClick={() => go('inicio')} aria-label="Observatorio Prevenir Perú, ir al inicio">
           <img className="site-logo-img" src={assetUrl('brand/logo-128.png')} width={40} height={40} alt="" />

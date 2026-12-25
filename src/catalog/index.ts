@@ -22,10 +22,16 @@ export {
   type OrgProfile,
 } from './obligations'
 
-export const CATALOG_VERSION = '2026.11.2'
+export const CATALOG_VERSION = '2026.12.1'
 
 /** Bitacora de cambios del catalogo (alimenta /api/v1/actualizaciones). */
 export const CATALOG_CHANGELOG: Array<{ version: string; date: string; summary: string }> = [
+  {
+    version: '2026.12.1',
+    date: '2026-12-25',
+    summary:
+      'Proyecto de nuevo Reglamento de la Ley 29783 (R.M. 395-2026-TR) incorporado como norma en trámite, sin efecto en las obligaciones; plantillas preparadas para ese proyecto; matriz IPERC con el método referencial de la R.M. 050-2013-TR.',
+  },
   {
     version: '2026.11.2',
     date: '2026-11-03',

@@ -1,0 +1,34 @@
+.reform { margin: 0 0 18px; padding: 18px 20px; border: 1px solid #f3c87a; border-radius: 16px; background: #fffaf0; }
+.reform h2 { margin: 8px 0 4px; font-size: 19px; }
+.reform header p { margin: 0; max-width: 78ch; }
+.reform-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #b45309; color: #fff; font: 700 12px var(--font-ui); }
+.reform-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.reform-body { display: grid; grid-template-columns: minmax(230px, 300px) 1fr; gap: 18px; margin-top: 16px; }
+.reform-topics { display: flex; flex-direction: column; gap: 4px; }
+.reform-topics button { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 10px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); font: 600 13px var(--font-ui); text-align: left; cursor: pointer; }
+.reform-topics button small { margin-left: auto; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+.reform-topics button:hover { background: #fff; }
+.reform-topics button[aria-pressed='true'] { background: #fff; border-color: #f0b352; }
+.impact { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #64748b; }
+.impact.alto { background: #dc2626; }
+.impact.medio { background: #f59e0b; }
+.reform article { padding: 16px 18px; border-radius: 12px; background: #fff; }
+.reform article h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; }
+.impact-label { font: 600 12px var(--font-ui); color: #475569; }
+.impact-label.alto { color: #b91c1c; }
+.impact-label.medio { color: #92400e; }
+.reform dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; margin: 0; }
+.reform dt { font: 700 12.5px var(--font-ui); color: var(--text-muted); }
+.reform .next dt { color: #92400e; }
+.reform dd { margin: 3px 0 0; line-height: 1.5; }
+.reform-template { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(11, 25, 44, 0.1); }
+.status-tag.en-tramite { background: #b45309; color: #fff; }
+.norm-status.en-tramite { background: #fff3dc; color: #92400e; }
+@media (max-width: 800px) {
+  .reform { padding: 14px; }
+  .reform-body { grid-template-columns: 1fr; }
+  .reform-topics { flex-direction: row; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .reform-topics button { flex: none; min-height: 44px; background: #fff; scroll-snap-align: start; }
+  .reform-topics button small { display: none; }
+  .reform dl { grid-template-columns: 1fr; }
+}

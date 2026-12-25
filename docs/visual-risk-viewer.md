@@ -1,5 +1,7 @@
 # Visor Interactivo de Prevención
 
+> **Actualización 2026-12-25.** Este documento describe el Explorador de Riesgos, que continúa en SVG. El simulador de ambientes pasó a 3D: ver [ambientes-3d.md](ambientes-3d.md).
+
 ## Propósito y continuidad
 
 El nuevo visor forma parte del Explorador. Reutiliza React y la navegación por hash de la aplicación. Convive con `#/visor` (SSOMA) y `#/simulador` (evaluación educativa IPERC): no reemplaza sus datos ni sus cálculos.

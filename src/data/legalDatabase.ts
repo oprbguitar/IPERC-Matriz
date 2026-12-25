@@ -23,7 +23,7 @@ import { extendedLegalNorms } from './legalExtensions'
  */
 
 /** Fecha de la última revisión documental del catálogo. */
-export const LEGAL_CATALOGUE_VERIFIED_AT = '2026-11-03'
+export const LEGAL_CATALOGUE_VERIFIED_AT = '2026-12-25'
 
 export const LEGAL_CATEGORY_LABELS: Record<LegalCategory, string> = {
   'general-sst': 'Marco general de SST',
@@ -42,6 +42,7 @@ export const LEGAL_CATEGORY_LABELS: Record<LegalCategory, string> = {
 export const LEGAL_STATUS_LABELS: Record<LegalEffectiveStatus, string> = {
   vigente: 'Vigente',
   modificada: 'Vigente con modificaciones',
+  'en-tramite': 'En trámite · no vigente',
   derogada: 'Derogada',
   'verification-required': 'Requiere verificación',
 }
@@ -708,7 +709,7 @@ export function findNorm(id: string): LegalNorm | undefined {
 
 /** Marco general aplicable a cualquier organización (sin normas ambientales ni sectoriales). */
 export const generalNormIds = legalNorms
-  .filter((norm) => norm.module === 'general' && norm.category !== 'environmental')
+  .filter((norm) => norm.module === 'general' && norm.category !== 'environmental' && norm.effectiveStatus !== 'en-tramite')
   .map((norm) => norm.id)
 
 export const environmentalNormIds = legalNorms
