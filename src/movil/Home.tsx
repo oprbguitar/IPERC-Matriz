@@ -72,7 +72,7 @@ export function Home({ items, risks, settings, onOpen, onNew, onSettings, onSend
           </div>
           <div className="row">
             <button type="button" className="b ghost" disabled={Boolean(busy)} onClick={() => void sync()}><CloudUpload aria-hidden="true" />{busy || (pending.length ? `Enviar ${pending.length} a Drive` : 'Sincronizar')}</button>
-            <button type="button" className="b ghost" onClick={() => void excel()}><FileSpreadsheet aria-hidden="true" />Excel</button>
+            <button type="button" className="b ghost" onClick={() => void excel().catch(() => setNotice('No se pudo crear el Excel. La primera vez necesita conexión.'))}><FileSpreadsheet aria-hidden="true" />Excel</button>
           </div>
           {notice && <p className="note" role="status">{notice}</p>}
           <label className="search"><Search aria-hidden="true" /><input type="search" placeholder="Buscar por lugar, peligro o código" aria-label="Buscar incidencias" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
