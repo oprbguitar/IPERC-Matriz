@@ -17,6 +17,7 @@ import {
   type OrgProfile,
 } from '../src/catalog'
 import { legalNorms, sectorModules } from '../src/data/legalDatabase'
+import { SSOMA_NORMS, SSOMA_RISKS } from '../src/data/ssoma'
 import spij from '../src/data/spijLinks.json'
 
 const CORS = {
@@ -56,6 +57,19 @@ function profileFromQuery(params: URLSearchParams): OrgProfile | null {
   }
 }
 
+/** Riesgos frecuentes con las normas que los regulan ya resueltas: lo que necesita una app para sugerir normativa. */
+export function riskLibrary() {
+  return SSOMA_RISKS.map(({ normIds, ...risk }) => ({
+    ...risk,
+    normas: normIds.flatMap((id) => {
+      const sheet = SSOMA_NORMS.find((item) => item.id === id)
+      const norm = legalNorms.find((item) => item.id === (sheet?.catalogId ?? id))
+      if (!sheet && !norm) return []
+      return [{ id: norm?.id ?? id, codigo: sheet?.code ?? norm?.shortName ?? id, titulo: sheet?.title ?? norm?.title ?? '', estado: norm?.effectiveStatus ?? sheet?.status ?? '', enlace: norm?.officialPageUrl ?? '' }]
+    }),
+  }))
+}
+
 export function handleCatalog(request: Request, url: URL): Response {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   if (request.method !== 'GET') return respond({ error: 'Solo lectura.' }, 405)
@@ -66,7 +80,7 @@ export function handleCatalog(request: Request, url: URL): Response {
 
   if (path === '') {
     return respond({
-      recursos: ['normas', 'normas/:id', 'spij', 'articulos', 'obligaciones', 'formatos', 'infracciones', 'jurisprudencia', 'sectores', 'actualizaciones'],
+      recursos: ['normas', 'normas/:id', 'riesgos', 'spij', 'articulos', 'obligaciones', 'formatos', 'infracciones', 'jurisprudencia', 'sectores', 'actualizaciones'],
       relacion: 'norma → artículo → obligación → formato → evidencia → infracción → casuística',
       aviso: 'Contenido orientativo. Verifique el texto vigente en la fuente oficial.',
     })
@@ -84,6 +98,7 @@ export function handleCatalog(request: Request, url: URL): Response {
       formatos: FORMATS.filter((item) => item.normIds.includes(id)),
     })
   }
+  if (path === 'riesgos') return respond({ riesgos: riskLibrary() })
   if (path === 'articulos') return respond({ articulos: ARTICLES })
   if (path === 'spij') return respond({ fuente: 'Ediciones de normas legales archivadas por el SPIJ (Ministerio de Justicia)', enlaces: (spij as { links: unknown }).links })
   if (path === 'obligaciones') {

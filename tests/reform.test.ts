@@ -1,3 +1,4 @@
+import { publicHeadline } from '../worker/alerts'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { findArticle } from '../src/catalog'
@@ -80,5 +81,13 @@ describe('método IPERC (R.M. 050-2013-TR)', () => {
       const best = calc(hazard, hazard.controls.map((control) => control.id))
       expect(best.r, hazard.id).toBeLessThanOrEqual(base.r)
     }
+  })
+})
+
+describe('titulares de la cinta', () => {
+  it('muestra normas de SST con su sumario y descarta expedientes', () => {
+    expect(publicHeadline('395-2026-TR', 'Disponen la publicación del proyecto de Reglamento de la Ley de Seguridad y Salud en el Trabajo')).toMatch(/^395-2026-TR: Disponen/)
+    expect(publicHeadline('00317-2026-PRODUCE/DGAAMPA', 'Admitir a trámite la solicitud para la evaluación del Programa de Adecuación y Manejo Ambiental')).toBeNull()
+    expect(publicHeadline('507-2026-OGA-MINSA', 'APROBAR el reconocimiento de deuda por el seguro de accidentes de trabajo')).toBeNull()
   })
 })

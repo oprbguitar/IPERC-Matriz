@@ -1,0 +1,127 @@
+/**
+ * SST Móvil → Google Drive. Se instala en la hoja «Registro de incidencias SST» (Extensiones → Apps Script).
+ * Guarda cada incidencia como una fila y sus fotos en la carpeta «Evidencias», junto a la hoja.
+ * Solo acepta pedidos con la llave de conexión, que se crea y se ve desde el menú «SST Móvil».
+ */
+const HOJA = 'Incidencias'
+const CARPETA = 'Evidencias'
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('SST Móvil')
+    .addItem('Ver llave de conexión', 'verLlave')
+    .addItem('Cambiar la llave', 'cambiarLlave')
+    .addToUi()
+}
+
+function llave_() {
+  const props = PropertiesService.getScriptProperties()
+  let llave = props.getProperty('LLAVE')
+  if (!llave) {
+    llave = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '')
+    props.setProperty('LLAVE', llave)
+  }
+  props.setProperty('LIBRO', SpreadsheetApp.getActive().getId())
+  return llave
+}
+
+function verLlave() {
+  carpeta_() // Pide de una vez el permiso de Drive.
+  SpreadsheetApp.getUi().alert('Llave de conexión', llave_() + '\n\nPéguela en Ajustes de SST Móvil. No la comparta.', SpreadsheetApp.getUi().ButtonSet.OK)
+}
+
+function cambiarLlave() {
+  PropertiesService.getScriptProperties().deleteProperty('LLAVE')
+  verLlave()
+}
+
+function libro_() {
+  return SpreadsheetApp.getActive() || SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('LIBRO'))
+}
+
+function carpeta_() {
+  const padres = DriveApp.getFileById(libro_().getId()).getParents()
+  const padre = padres.hasNext() ? padres.next() : DriveApp.getRootFolder()
+  const halladas = padre.getFoldersByName(CARPETA)
+  return halladas.hasNext() ? halladas.next() : padre.createFolder(CARPETA)
+}
+
+function doPost(e) {
+  let salida
+  try {
+    const pedido = JSON.parse(e.postData.contents)
+    const llave = PropertiesService.getScriptProperties().getProperty('LLAVE')
+    if (!llave || pedido.key !== llave) throw new Error('La llave de conexión no coincide.')
+    const acciones = { ping: ping_, photo: foto_, save: guardar_, list: listar_ }
+    if (!Object.prototype.hasOwnProperty.call(acciones, pedido.action)) throw new Error('Acción desconocida.')
+    salida = Object.assign({ ok: true }, acciones[pedido.action](pedido))
+  } catch (error) {
+    salida = { ok: false, error: String(error.message || error) }
+  }
+  return ContentService.createTextOutput(JSON.stringify(salida)).setMimeType(ContentService.MimeType.JSON)
+}
+
+function ping_() {
+  return { sheetUrl: libro_().getUrl(), folderUrl: carpeta_().getUrl() }
+}
+
+function id_(valor) {
+  if (!/^INC-[0-9A-Z-]{10,40}$/.test(String(valor))) throw new Error('Identificador no válido.')
+  return String(valor)
+}
+
+function foto_(pedido) {
+  const id = id_(pedido.id)
+  const nombre = String(pedido.name).replace(/[^\w.-]/g, '').slice(0, 80)
+  const evidencias = carpeta_()
+  const propias = evidencias.getFoldersByName(id)
+  const destino = propias.hasNext() ? propias.next() : evidencias.createFolder(id)
+  const previas = destino.getFilesByName(nombre)
+  if (previas.hasNext()) return { url: previas.next().getUrl() }
+  const archivo = destino.createFile(Utilities.newBlob(Utilities.base64Decode(pedido.data), 'image/jpeg', nombre))
+  return { url: archivo.getUrl() }
+}
+
+/** Evita que un texto que empiece con =, +, - o @ se ejecute como fórmula. */
+function seguro_(valor) {
+  return typeof valor === 'string' && /^[=+\-@\t\r]/.test(valor) ? "'" + valor : valor
+}
+
+function hoja_(columnas) {
+  const libro = libro_()
+  let hoja = libro.getSheetByName(HOJA)
+  if (!hoja) hoja = libro.insertSheet(HOJA, 0)
+  if (hoja.getLastRow() === 0 && columnas) {
+    hoja.appendRow(columnas)
+    hoja.getRange(1, 1, 1, columnas.length).setFontWeight('bold').setBackground('#0b192c').setFontColor('#ffffff')
+    hoja.setFrozenRows(1)
+    hoja.setFrozenColumns(1)
+  }
+  return hoja
+}
+
+function guardar_(pedido) {
+  const id = id_(pedido.id)
+  const bloqueo = LockService.getScriptLock()
+  bloqueo.waitLock(20000)
+  try {
+    const columnas = pedido.columns.concat(['Fotos'])
+    const hoja = hoja_(columnas)
+    const fila = pedido.row.map(seguro_).concat([(pedido.photos || []).join('\n')])
+    const ultima = hoja.getLastRow()
+    const ids = ultima > 1 ? hoja.getRange(2, 1, ultima - 1, 1).getValues().map((celda) => String(celda[0])) : []
+    const posicion = ids.indexOf(id)
+    const destino = posicion < 0 ? ultima + 1 : posicion + 2
+    hoja.getRange(destino, 1, 1, fila.length).setValues([fila]).setVerticalAlignment('top').setWrap(true)
+    return { rowUrl: libro_().getUrl().replace(/#.*$/, '') + '#gid=' + hoja.getSheetId() + '&range=A' + destino }
+  } finally {
+    bloqueo.releaseLock()
+  }
+}
+
+function listar_() {
+  const hoja = hoja_()
+  const ultima = hoja.getLastRow()
+  if (ultima < 2) return { items: [] }
+  const desde = Math.max(2, ultima - 499)
+  return { items: hoja.getRange(desde, 1, ultima - desde + 1, 3).getValues().map((fila) => ({ id: String(fila[0]), status: String(fila[2]) })) }
+}

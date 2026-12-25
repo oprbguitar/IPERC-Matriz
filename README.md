@@ -23,6 +23,10 @@ Búsqueda transversal, filtros, enlaces permanentes, QR, fichas Word/Markdown y 
 | **Herramientas** | Generador IPERC, matriz editable, **Analítica** (calculadora de multas SUNAFIL con la tabla oficial del D.S. 008-2020-TR, organización exigible, IF/IS/IA, riesgo inicial vs. residual), **plan de acción con drag & drop**, evidencias con arrastre de archivos, normativa en cuadros/lista, reportes Excel/Word/CSV y registro compacto por pestañas. El panel lateral es un **índice SST** con guías por herramienta. |
 | **Premium** | Login con correo y clave, plan de 22 hitos en 6 fases con **% de avance guardado en la nube** (visible en la barra superior), 6 guías de IA (IA aplicada, sistema de agentes, herramientas open source/pago, seguimiento continuo, prompts, gobernanza de datos), solicitudes de acceso y panel de administración de usuarios. |
 
+## SST Móvil
+
+Registro de incidencias en campo desde <https://sst.andesnova.solutions/movil>. Guía en [docs/sst-movil.md](docs/sst-movil.md).
+
 ## Novedades 2026.11.4 · Señales, simulador y Anexo 3
 
 - **Señales y etiquetas** (`#/senales`): 26 señales de seguridad en 5 familias (geometría y colores NTP 399.010-1:2016), formatos A4/A5/A6, sticker y hoja de 6 stickers; exportación PDF (impresión), SVG y PNG; QR que abre la ficha de la señal (`#/senales?s=<id>`) con peligro, controles, EPP y norma; calculadora de tamaño mínimo S ≥ L²/2000. Incluye **etiquetas SGA** a partir de la clasificación armonizada (pictogramas, palabra de advertencia, frases H, QR a la FDS) y **etiquetas operativas** (inspección de extintor, EPP, mantenimiento, acceso). Pictogramas ilustrativos: no reproducen ISO 7010.
