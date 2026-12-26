@@ -372,7 +372,7 @@ function App() {
         </div>
         <div className="footer-bottom">
           <p>{PLATFORM_DISCLAIMER}</p>
-          <p className="made-by">Elaborado por <a href="https://andesnova.solutions" target="_blank" rel="noopener">AndesNova Solutions</a></p>
+          <p className="made-by">Elaborado por <a href="https://andesnova.solutions" target="_blank" rel="noopener">AndesNova Solutions</a> · <a href={assetUrl('privacidad')}>Privacidad</a></p>
         </div>
       </footer>
       {overlays}

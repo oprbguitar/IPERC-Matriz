@@ -15,7 +15,7 @@ export function ConnectGoogle() {
   return (
     <>
       <button type="button" className="b wide" onClick={() => void connectGoogle().catch((error: Error) => setNotice(error.message))}><CloudUpload aria-hidden="true" />Conectar con Google Drive</button>
-      <p className="hint">Elija su correo y toque «Permitir». La app solo podrá ver los archivos que ella misma cree, no el resto de su Drive.</p>
+      <p className="hint">Elija su correo y toque «Permitir». La app solo podrá ver los archivos que ella misma cree, no el resto de su Drive. <a href="/privacidad" target="_blank" rel="noreferrer">Privacidad</a></p>
       {notice && <p className="note bad" role="alert">{notice}</p>}
     </>
   )
