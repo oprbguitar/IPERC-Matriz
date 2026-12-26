@@ -145,7 +145,7 @@ describe('conexión con Google Drive', () => {
       if (url.includes(':batchUpdate')) { tab = 'Incidencias'; table.push([...REPORT_COLUMNS]); return Response.json({}) }
       if (url.includes('fields=sheets')) return Response.json({ sheets: [{ properties: { sheetId: 0, title: tab } }] })
       if (init.method) raw.push(url)
-      if (url.includes(':append')) { table.push(JSON.parse(String(init.body)).values[0]); return Response.json({ updates: { updatedRange: `Incidencias!A${table.length}:X${table.length}` } }) }
+      if (url.includes(':append')) { expect(url).toContain('insertDataOption=OVERWRITE'); table.push(JSON.parse(String(init.body)).values[0]); return Response.json({ updates: { updatedRange: `Incidencias!A${table.length}:X${table.length}` } }) }
       if (init.method === 'PUT') { table[Number(url.match(/!A(\d+)/)![1]) - 1] = JSON.parse(String(init.body)).values[0]; return Response.json({}) }
       return Response.json({ values: url.includes('A2:C') ? table.slice(1) : table.map((row) => [row[0]]) })
     })
