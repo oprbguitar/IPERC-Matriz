@@ -137,7 +137,8 @@ export const saveGoogle = (token: string, id: string, row: Array<string | number
   let line = index + 1
   if (index >= 0) await google(token, `${values(sheet.id, `A${line}`)}?valueInputOption=RAW`, { method: 'PUT', body })
   else {
-    const { updates } = await google<{ updates: { updatedRange: string } }>(token, `${values(sheet.id, 'A1')}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, { method: 'POST', body })
+    // OVERWRITE usa la fila vacía ya preparada; INSERT_ROWS copiaría el fondo oscuro del encabezado.
+    const { updates } = await google<{ updates: { updatedRange: string } }>(token, `${values(sheet.id, 'A1')}:append?valueInputOption=RAW&insertDataOption=OVERWRITE`, { method: 'POST', body })
     line = Number(updates.updatedRange.match(/!\D+(\d+)/)?.[1] ?? 1)
   }
   return `${sheet.webViewLink.replace(/#.*$/, '')}#gid=0&range=A${line}`
