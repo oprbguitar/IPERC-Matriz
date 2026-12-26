@@ -2,6 +2,7 @@
 
 ## 2026-12-25 · SST Móvil 1.1
 
+- Política de privacidad pública en `/privacidad`, requerida por Google para conectar Drive.
 - Google Drive con un solo botón: permiso limitado a los archivos de la app y guardado automático. Requiere activar una vez el cliente de Google (ver `docs/sst-movil.md`). El script propio queda como opción avanzada.
 - Pestaña «Plantillas»: 18 formatos descargables, en blanco o con ejemplo, con la explicación de cada campo.
 - Cada incidencia sugiere qué formatos llenar y los descarga con sus datos.
